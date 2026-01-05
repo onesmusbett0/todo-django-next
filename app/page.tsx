@@ -1,13 +1,13 @@
 
 "use client";
 import { UseTodoStore } from "@/lib/TodoStore"
-import { useEffect } from "react"
+import { useEffect, useState } from "react"
 
 export interface Todo{
   id: number
-  title: string
-  desc:string
-  due:string
+  title: string 
+  desc:string 
+  due:string 
 }
 export type Todos = Todo[];
 
@@ -16,10 +16,15 @@ export default function Home() {
   const todos: Todos = UseTodoStore((state) => state.todos);
   const getTodos = UseTodoStore((state) => state.getTodos);
   const deleteTodo = UseTodoStore((state) => state.deleteTodo)
+  const [title, setTitle] = useState<string>("");
+  const [desc, setDesc] = useState<string>("");
+  const [due, setDue] = useState<string>("");
+  const addTodo = UseTodoStore((state) => state.addTodo)
+
 
   useEffect(()=>{
     getTodos();
-  },[getTodos])
+  },[getTodos, todos])
   const formatted = (rawDate: any) =>  {
   const date = new Intl.DateTimeFormat("en-GB", {
   dateStyle: "medium",
@@ -47,10 +52,39 @@ return date;
           <h1 className="text-2xl font-bold">Tasks</h1>
           <button 
           className="w-32 h-12 bg-green-800 hover:bg-green-700 px-4 text-white"
-          
+          onClick={() => document.getElementById("modal").showModal()}
           >Add task</button>
         </div>
+        <dialog id="modal" className="modal">
+          <div className="modal-action">
+                <form method="dialog">
+                  <div className="flex flex-col gap-3">
+                  <label className="label" >Title: </label>
+                  <input 
+                  onChange={ (e) => setTitle(e.target.value)}
+                  className="input" type="text"></input>
+                  <label className="label" >Description: </label>
+                  <input 
+                  onChange={ (e) => setDesc(e.target.value)}
+                  className="input" type="text"></input>
+                  <label className="label" >Due: </label>
+                  <input
+                  onChange={ (e) => setDue(e.target.value)} 
+                  className="input" type="datetime-local"></input>
 
+                  </div>
+                  {/* if there is a button in form, it will close the modal */}
+                  <div className="mt-5 flex flex-row justify-between">
+                    <button className="btn">Close</button>
+                    <button
+                    onClick={() => {
+                      addTodo(title, desc, due);
+                    }} 
+                    className="btn btn-success">Submit</button>
+                  </div>
+                </form>
+              </div>
+        </dialog>
         {/* Task content */}
         <div className="w-full px-4 mt-8">
             <div className="flex flex-row justify-start gap-36 text-white items-center bg-green-800/50 w-full h-20 px-20">

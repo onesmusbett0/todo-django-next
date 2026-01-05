@@ -14,12 +14,20 @@ interface TodoState{
 export const UseTodoStore = create<TodoState>((set) => ({
     todos: [],
     addTodo: async (title: string, desc: string, due:string) => {
-        const todo  = await axios.post(API_ENDPOINT, {
-            title: title,
-            desc: desc,
-            due: due
-        });
-        return todo.data;
+        try{
+            const todo  = await axios.post(`${API_ENDPOINT}/`, {
+                title: title,
+                desc: desc,
+                due: due
+            });
+            console.log(todo.data)
+            return todo.data;
+
+        } catch(err){
+            console.log(err)
+            return err
+        }
+        
     },
     getTodos: async()=>{
         const response = await axios.get(API_ENDPOINT);
