@@ -1,6 +1,10 @@
 
 
 export default function Home() {
+  const todos = [
+    {id:1, title:"Homework", desc:"Finish doing my homework", due:"12th Dec 2025"},
+    {id:2, title:"Dinner", desc:"I need to cook dinner for the kids", due:"12th Dec 2025"}
+  ]
   return (
     <div>
       <nav className="flex flex-row justify-center items-center relative bg-[url('/lush.jpg')] bg-cover bg-center text-white h-30 mt-1 mx-2">
@@ -23,6 +27,23 @@ export default function Home() {
         </div>
 
         {/* Task content */}
+        <div className="w-full px-4 mt-8">
+            <div className="flex flex-row justify-start gap-36 text-white items-center bg-green-800/50 w-full h-20 px-20">
+              <h1>Id</h1>
+              <h1>Title</h1>
+              <p>Description</p>
+              <p>Due date</p>
+            </div>
+          {todos.map((e,i) => (
+            <div key={e.id} className="flex flex-row gap-4 justify-between text-white items-center bg-green-800/50 w-full h-20 px-20">
+              <h1>{i + 1})</h1>
+              <h1>{e.title}</h1>
+              <p>{e.desc}</p>
+              <p>{e.due}</p>
+              <button className="p-2 bg-white/50 hover:bg-white/40 rounded-full">❌</button>
+            </div>
+          ))}
+        </div>
         
       </div>
     </div>
