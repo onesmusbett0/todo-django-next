@@ -1,10 +1,32 @@
 
+"use client";
+import { UseTodoStore } from "@/lib/TodoStore"
+import { useEffect } from "react"
+
+export interface Todo{
+  id: number
+  title: string
+  desc:string
+  due:string
+}
+export type Todos = Todo[];
 
 export default function Home() {
-  const todos = [
-    {id:1, title:"Homework", desc:"Finish doing my homework", due:"12th Dec 2025"},
-    {id:2, title:"Dinner", desc:"I need to cook dinner for the kids", due:"12th Dec 2025"}
-  ]
+
+  const todos: Todos = UseTodoStore((state) => state.todos);
+  const getTodos = UseTodoStore((state) => state.getTodos);
+  const deleteTodo = UseTodoStore((state) => state.deleteTodo)
+
+  useEffect(()=>{
+    getTodos();
+  },[getTodos])
+  const formatted = (rawDate: any) =>  {
+  const date = new Intl.DateTimeFormat("en-GB", {
+  dateStyle: "medium",
+  timeStyle: "short",
+}).format(new Date(rawDate))
+return date;
+}
   return (
     <div>
       <nav className="flex flex-row justify-center items-center relative bg-[url('/lush.jpg')] bg-cover bg-center text-white h-30 mt-1 mx-2">
@@ -23,7 +45,10 @@ export default function Home() {
 {/* Tasks */}
         <div className="flex flex-row mt-24 justify-between items-center w-full  px-24">
           <h1 className="text-2xl font-bold">Tasks</h1>
-          <button className="w-32 h-12 bg-green-800 hover:bg-green-700 px-4 text-white">Add task</button>
+          <button 
+          className="w-32 h-12 bg-green-800 hover:bg-green-700 px-4 text-white"
+          
+          >Add task</button>
         </div>
 
         {/* Task content */}
@@ -39,8 +64,11 @@ export default function Home() {
               <h1>{i + 1})</h1>
               <h1>{e.title}</h1>
               <p>{e.desc}</p>
-              <p>{e.due}</p>
-              <button className="p-2 bg-white/50 hover:bg-white/40 rounded-full">❌</button>
+              <p>{formatted(e.due)}</p>
+              <button 
+              className="p-2 bg-white/50 hover:bg-white/40 rounded-full"
+              onClick={() => deleteTodo(e.id)}
+              >❌</button>
             </div>
           ))}
         </div>
